@@ -4,3 +4,7 @@
 /.phpstan.cache/
 /.idea/
 /.DS_Store
+**/build/
+**/.gradle/
+**/.kotlin/
+.pam-native-core/
