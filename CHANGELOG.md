@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 - 2026-12-08
+## 0.1.1 - 2026-12-09
 
 - Installs with PAM Native 1.x: `pushinbr/pam-native` accepts `^0.8 || ^0.9 || ^0.10 || ^1.0`,
   and the plugin manifest accepts cores below 2.0.0.
@@ -11,6 +11,8 @@
 - `GpuProgram` keeps its uniforms sorted by name, so `uniformsJson()` is deterministic, and a
   uniform name with a trailing newline is rejected.
 - Event messages from the native views are cut at 4,096 characters.
+- CI compiles and lints the Android view against the `pushinbr/pam-native` release Composer resolves
+  (1.55.0 today), with a standalone Gradle harness that PAM applications ignore.
 
 ## 0.1.0 - 2026-08-23
 
