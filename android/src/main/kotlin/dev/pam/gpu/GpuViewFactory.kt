@@ -1,5 +1,6 @@
 package dev.pam.gpu
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.opengl.GLES30
 import android.opengl.GLSurfaceView
@@ -19,6 +20,9 @@ class GpuViewFactory(@Suppress("UNUSED_PARAMETER") context: Context) : NativeVie
     override fun release(view: View) = (view as PamGpuView).releaseGpu()
 }
 
+// Only GpuViewFactory creates this view, with its renderer callback; it is never
+// inflated from XML, so it needs none of the View constructors that tools use.
+@SuppressLint("ViewConstructor")
 private class PamGpuView(context: Context, emit: (ByteArray) -> Unit) : GLSurfaceView(context) {
     private val renderer = GpuRenderer(emit)
     private var revision = -1L

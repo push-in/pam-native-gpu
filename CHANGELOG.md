@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- The Android view passes the lint of the module the PAM CLI generates for applications, which
+  turns warnings into errors: `PamGpuView` suppresses `ViewConstructor`, since only
+  `GpuViewFactory` creates it and it is never inflated from XML.
+- CI lints the Android view with `warningsAsErrors`, like the generated module and
+  `pam-native plugin:harness`.
+
 ## 0.1.1 - 2026-12-09
 
 - Installs with PAM Native 1.x: `pushinbr/pam-native` accepts `^0.8 || ^0.9 || ^0.10 || ^1.0`,
