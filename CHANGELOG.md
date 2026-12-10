@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 - 2026-12-10
 
 - The Android view passes the lint of the module the PAM CLI generates for applications, which
   turns warnings into errors: `PamGpuView` suppresses `ViewConstructor`, since only
