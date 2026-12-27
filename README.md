@@ -68,7 +68,7 @@ OpenGL ES 3 executes on Android and Metal executes on iOS. PHP supplies immutabl
 | --- | --- | --- |
 | Android | API 26+ | OpenGL ES 3 |
 | iOS | 15.0+ | Metal, MetalKit, QuartzCore |
-| PAM Native | 0.8.0 to < 2.0.0 | From `pam-native.plugin.json`; PHP 8.5+ |
+| PAM Native | 1.0.0 to < 2.0.0 | From `pam-native.plugin.json`; PHP 8.5+ |
 
 <a id="requirements"></a>
 ## <picture><img src=".github/assets/icons/shield.svg" width="22" height="22" alt=""></picture> Requirements and limits
