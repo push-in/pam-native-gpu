@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The plugin declares PAM Native 1.0.0 as its minimum (`pushinbr/pam-native` `^1.0`, manifest
+  `pamNative.minimum` `1.0.0`). The manifest requires the `runtime.modules.v1` and
+  `wire.binary.v1` capabilities, and the `capabilities` field only exists in the plugin schema
+  from PAM Native 1.0.0: with a 0.x core, Composer installed the plugin and the manifest was then
+  rejected as invalid.
+
 ## 0.1.2 - 2026-12-10
 
 - The Android view passes the lint of the module the PAM CLI generates for applications, which
