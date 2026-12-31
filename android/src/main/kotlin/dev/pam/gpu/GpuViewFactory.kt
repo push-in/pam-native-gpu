@@ -12,7 +12,9 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
+import org.json.JSONArray
 import org.json.JSONObject
+import org.json.JSONTokener
 
 class GpuViewFactory(@Suppress("UNUSED_PARAMETER") context: Context) : NativeViewFactory {
     override fun create(context: Context, emit: (ByteArray) -> Unit): View = PamGpuView(context, emit)
@@ -59,8 +61,11 @@ private class GpuRenderer(private val emit: (ByteArray) -> Unit) : GLSurfaceView
     }
 
     fun configure(shader: String, uniforms: String) {
+        // Runs on the GL thread: invalid uniforms become the Error event, as a
+        // shader that does not compile does, and the current program keeps drawing.
+        val parsed = runCatching { parseUniforms(uniforms) }.getOrElse { send(3, it.message.orEmpty()); return }
         requestedShader = shader
-        requestedUniforms = parseUniforms(uniforms)
+        requestedUniforms = parsed
         if (shader.isNotEmpty() && GLES30.glGetString(GLES30.GL_VERSION) != null) build()
     }
 
@@ -112,8 +117,13 @@ out vec2 v_uv;
 void main(){v_uv=a_position*.5+.5;gl_Position=vec4(a_position,0.,1.);}"""
         private val UNIFORM_NAME = Regex("^[A-Za-z_][A-Za-z0-9_]{0,63}$")
 
+        // A JSON object of scalar uniforms; `[]`, how PHP encodes an empty
+        // array, means none.
         internal fun parseUniforms(json: String): List<Pair<String, Float>> {
-            val document = JSONObject(json); val names = document.keys().asSequence().toList().sorted()
+            val document = runCatching { JSONTokener(json).nextValue() }.getOrNull()
+            if (document is JSONArray && document.length() == 0) return emptyList()
+            require(document is JSONObject) { "GPU uniforms must be a JSON object." }
+            val names = document.keys().asSequence().toList().sorted()
             require(names.size <= 64) { "GPU programs support at most 64 uniforms." }
             return names.map { name -> require(UNIFORM_NAME.matches(name)) { "Invalid GPU uniform name." }; val value = document.getDouble(name).toFloat(); require(value.isFinite()) { "GPU uniforms must be finite." }; name to value }
         }
