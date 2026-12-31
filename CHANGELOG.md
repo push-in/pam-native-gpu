@@ -9,6 +9,11 @@
   `wire.binary.v1` capabilities, and the `capabilities` field only exists in the plugin schema
   from PAM Native 1.0.0: with a 0.x core, Composer installed the plugin and the manifest was then
   rejected as invalid.
+- A `GpuView` whose program has no uniforms, the default, works on Android. `uniformsJson()`
+  sent an empty PHP array as `[]`, which Android's `JSONObject` refuses, so configuring the view
+  threw on the GL thread. It now always sends a JSON object (`{}` when empty). Android also reads
+  `[]` as no uniforms, and uniforms it cannot read become the `Error` event, as a shader that does
+  not compile does, while the current program keeps drawing.
 
 ## 0.1.2 - 2026-12-10
 

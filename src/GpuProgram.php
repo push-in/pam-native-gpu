@@ -35,9 +35,14 @@ final readonly class GpuProgram
         $this->uniforms = $uniforms;
     }
 
-    /** @throws JsonException */
+    /**
+     * Always a JSON object, `{}` without uniforms: Android reads it with
+     * org.json's JSONObject, which refuses the `[]` of an empty PHP array.
+     *
+     * @throws JsonException
+     */
     public function uniformsJson(): string
     {
-        return json_encode($this->uniforms, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
+        return json_encode((object) $this->uniforms, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
     }
 }
